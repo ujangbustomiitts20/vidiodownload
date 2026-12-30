@@ -1,0 +1,2 @@
+yt-dlp[default,curl-cffi]>=2026.1
+instaloader>=4.14,<5

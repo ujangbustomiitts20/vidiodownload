@@ -1,0 +1,22 @@
+[Unit]
+Description=Ambil video downloader
+After=network.target
+
+[Service]
+Type=simple
+User=ambil
+Group=ambil
+WorkingDirectory=/opt/ambil
+ExecStart=/opt/ambil/mulai.sh --no-browser --data-dir /var/lib/ambil/data --download-dir /var/lib/ambil/downloads
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ambil
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=multi-user.target
